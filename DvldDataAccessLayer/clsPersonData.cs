@@ -12,50 +12,13 @@ namespace DvldDataAccessLayer
 {
     public class clsPersonData
     {
-        public static int GetValidUserID(string username, string password)
-        {
-          
-            int UserID = -1;
-
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"SELECT UserID 
-                     From Users
-   Where UserName = @username AND Password = @password AND IsActive = 1";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            command.Parameters.AddWithValue("@username", username);
-            command.Parameters.AddWithValue("@password", password);
-            try
-            {
-                connection.Open();
-
-                object Result = command.ExecuteScalar();
-
-                if (Result != null)
-                {
-                    UserID = Convert.ToInt32(Result);
-                }
-            
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
-            finally
-            {
-                connection.Close();
-            }
-
-            return UserID;
-        }
+        
         public static DataTable GetAllPeople()
         {
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT People.PersonID, People.NationalNo,People.FirstName, People.SecondName, \r\nPeople.ThirdName, People.LastName, People.DateOfBirth, People.Gender \r\n,case \r\nwhen People.Gender=0 \r\nthen 'Male' \r\nelse 'female' \r\nend  as GendarCaption , \r\nPeople.Address, People.Phone, People.Email, \r\nPeople.NationalityCountryID, People.ImagePath, Countries.CountryName\r\nFROM People INNER JOIN\r\nCountries ON People.NationalityCountryID = Countries.CountryID";
+            string query = "SELECT People.PersonID, People.NationalNo,People.FirstName, People.SecondName, \r\nPeople.ThirdName, People.LastName, \r\nPeople.DateOfBirth ,case when People.Gender=0 then 'Male' else 'female' end  as GendarCaption ,\r\nPeople.Address, People.Phone, People.Email, People.ImagePath, Countries.CountryName \r\nFROM People INNER JOIN Countries \r\nON People.NationalityCountryID = Countries.CountryID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -352,45 +315,6 @@ namespace DvldDataAccessLayer
 
             return (rowsAffected > 0);
         }
-        public static DataTable GetAllCountries()
-        {
-
-            DataTable dt = new DataTable();
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = "SELECT * FROM Countries order by CountryName";
-
-            SqlCommand command = new SqlCommand(query, connection);
-
-            try
-            {
-                connection.Open();
-
-                SqlDataReader reader = command.ExecuteReader();
-
-                if (reader.HasRows)
-
-                {
-                    dt.Load(reader);
-                }
-
-                reader.Close();
-
-
-            }
-
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error: " + ex.Message);
-            }
-            finally
-            {
-                connection.Close();
-            }
-
-            return dt;
-
-        }
         public static bool IsNationalNoExists(string NationalNo ,int ExcludePersonID)
         {
             bool isFound = false;
@@ -623,38 +547,8 @@ namespace DvldDataAccessLayer
 
             return isFound;
         }
-        public static int GetDefaultCountry(string CountryName)
-        {
-            int NumberOfRecords = -1;
-
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-            string query = @"select CountryID from Countries  where CountryName = @CountryName";
-            SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@CountryName", CountryName);
-            try
-            {
-                connection.Open();
-
-                object Result = command.ExecuteScalar();
-
-                if (Result != null)
-                {
-                    NumberOfRecords = Convert.ToInt32(Result);
-                }
-
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
-            finally
-            {
-                connection.Close();
-            }
-
-            return NumberOfRecords;
-        }
+       
+        
 
     }
 }
