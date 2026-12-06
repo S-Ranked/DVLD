@@ -22,5 +22,11 @@ namespace DVLD
             ManagePeople _ManagePeopleForm = new ManagePeople { MdiParent = this };
             _ManagePeopleForm.Show();
         }
+
+        private void usersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frm_Manage_Users _ManageUsersForm = new frm_Manage_Users { MdiParent = this };
+            _ManageUsersForm.Show();
+        }
     }
 }

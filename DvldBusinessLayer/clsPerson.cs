@@ -7,13 +7,17 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using DvldDataAccessLayer;
-
 namespace DvldBusinessLayer
 {
     public class clsPerson
     {
         public enum enMode { AddNew = 0, Update = 1 };
         public enMode Mode = enMode.AddNew;
+        public string FullName
+        {
+            get => $"{FirstName} {SecondName} {ThirdName} {LastName}".Trim();
+        }
+        
         public int PersonID { set; get; }
         public string NationalNo { set; get; }
         public string FirstName { set; get; }
@@ -22,6 +26,7 @@ namespace DvldBusinessLayer
         public string LastName { set; get; }
         public DateTime DateOfBirth { set; get; }
         public int Gender { set; get; }
+        public string MaleOrFemale => Gender == 0 ? "Male" : "Female";
         public string Address { set; get; }
         public string Phone { set; get; }
         public string Email { set; get; }
@@ -90,10 +95,7 @@ namespace DvldBusinessLayer
                     return null;
                 }
             }
-        public static int Login(string username, string password)
-        {
-            return clsPersonData.GetValidUserID(username, password);
-        }
+        
         public static DataTable GetAllPeopleForDataGridInPeopleManagemt()
         {
             return clsPersonData.GetAllPeople();
@@ -192,7 +194,7 @@ namespace DvldBusinessLayer
         }
         public static DataTable GetAllCountries()
         {
-            return clsPersonData.GetAllCountries();
+            return clsCountryData.GetAllCountries();
 
         }
         public static int Records()
@@ -248,9 +250,9 @@ namespace DvldBusinessLayer
         }
         public static int GetDefaultCountry(string CountryName)
         {
-            return clsPersonData.GetDefaultCountry( CountryName);
+            return clsCountryData.GetDefaultCountry( CountryName);
         }
-
+        
 
     }
 }

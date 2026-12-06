@@ -68,13 +68,6 @@ namespace DVLD
         {
             CBFilterBy_SelectionChangeCommitted(sender, e);
         }
-        private void button2_Click(object sender, EventArgs e) 
-        {
-
-            var frm = new frmAdd_Update_Person();
-                frm.ShowDialog(this);  
-            
-        }
         private void Delete_Click(object sender, EventArgs e)
         {
             if (DVGPeopleManagemt.SelectedRows.Count == 0)
@@ -125,7 +118,23 @@ namespace DVLD
 
             GetAllPeople();
         }
+        private void showDetalsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
 
-       
+            if (DVGPeopleManagemt.SelectedRows.Count == 0) return;
+
+            int id = (int)DVGPeopleManagemt.SelectedRows[0].Cells["PersonID"].Value;
+
+            using (var frm = new PersonDetails(id))
+                frm.ShowDialog();
+
+            
+        }
+        private void Addbtn_Click(object sender, EventArgs e)
+        {
+            var frm = new frmAdd_Update_Person();
+            frm.ShowDialog(this);
+
+        }
     }
 }

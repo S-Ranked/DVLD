@@ -45,6 +45,7 @@ namespace DVLD
 
         }
 
+        public event EventHandler<PersonSavedEventArgs> SaveClicked;
         public static event EventHandler ButtonSaveClicked;
         private void btnSave_Click(object sender, EventArgs e)
         {
@@ -64,13 +65,19 @@ namespace DVLD
             _person.NationalityCountryID = (int)cbCountry.SelectedValue;
             _person.ImagePath = _NewPath;
             if (_person.Save())
-               
-            MessageBox.Show($"ImagePath being saved: '{_person.ImagePath}'");
-
+            {
+                MessageBox.Show($"saved");
+                ButtonSaveClicked?.Invoke(this, EventArgs.Empty);
+                SaveClicked?.Invoke(this, new PersonSavedEventArgs(_person));
+            }
             else
+            {
                 MessageBox.Show("National number already exists.");
+            }
+               
 
-            ButtonSaveClicked?.Invoke(this, EventArgs.Empty);
+           
+           
         }
         private void AddEditPerson_Load(object sender, EventArgs e)
         {

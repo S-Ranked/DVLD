@@ -16,12 +16,12 @@ namespace DVLD
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-
-            login login = new login();
-            if (login.ShowDialog() == DialogResult.OK)
-            {
-                Application.Run(new frmMain());
-            }
+            Application.Run(new frmMain());
+            //login login = new login();
+            //if (login.ShowDialog() == DialogResult.OK)
+            //{
+            //    Application.Run(new frmMain());
+            //}
         }
     }
 }

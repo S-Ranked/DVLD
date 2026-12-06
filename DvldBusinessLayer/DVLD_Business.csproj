@@ -41,13 +41,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="clsCountry.cs" />
     <Compile Include="clsPerson.cs" />
+    <Compile Include="clsUser.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\DvldDataAccessLayer\DvldDataAccessLayer.csproj">
+    <ProjectReference Include="..\DvldDataAccessLayer\DVLD_DataAccess.csproj">
       <Project>{2c0c97a6-b93d-4378-ab47-1d112dd94ab5}</Project>
-      <Name>DvldDataAccessLayer</Name>
+      <Name>DVLD_DataAccess</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
