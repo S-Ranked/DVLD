@@ -17,7 +17,6 @@ namespace DvldBusinessLayer
         {
             get => $"{FirstName} {SecondName} {ThirdName} {LastName}".Trim();
         }
-        
         public int PersonID { set; get; }
         public string NationalNo { set; get; }
         public string FirstName { set; get; }
@@ -54,56 +53,7 @@ namespace DvldBusinessLayer
 
             Mode = enMode.AddNew;
         }
-        private clsPerson(int PersonID,string NationalNo, string FirstName, string SecondName, string ThirdName, string LastName, DateTime DateOfBirth, int Gender, string Address, string Phone, string Email, int NationalityCountryID, string ImagePath)
-        {
-            this.PersonID = PersonID;
-            this.NationalNo = NationalNo;
-            this.FirstName = FirstName;
-            this.SecondName = SecondName;
-            this.ThirdName = ThirdName;
-            this.LastName = LastName;
-            this.DateOfBirth = DateOfBirth;
-            this.Gender = Gender;
-            this.Address = Address;
-            this.Phone = Phone;
-            this.Email = Email;
-            this.NationalityCountryID = NationalityCountryID;
-            this.ImagePath = ImagePath;
-            Mode = enMode.Update;
-        }
-        public static clsPerson FindPersonByID(int ID)
-            {
-                string nationalNo = "";
-                string firstName = "";
-                string secondName = "";
-                string thirdName = "";
-                string lastName = "";
-                DateTime dateOfBirth = DateTime.Now;
-                int gender = -1;
-                string address = "";
-                string phone = "";
-                string email = "";
-                int nationalityCountryID = -1;
-                string imagePath = "";
 
-                if (clsPersonData.GetPersonByID(ID, ref nationalNo, ref firstName, ref secondName, ref thirdName, ref lastName, ref dateOfBirth, ref gender, ref address, ref phone, ref email, ref nationalityCountryID, ref imagePath))
-                {
-                    return new clsPerson(ID, nationalNo, firstName, secondName, thirdName, lastName, dateOfBirth, gender, address, phone, email, nationalityCountryID, imagePath);
-                }
-                else
-                {
-                    return null;
-                }
-            }
-        
-        public static DataTable GetAllPeopleForDataGridInPeopleManagemt()
-        {
-            return clsPersonData.GetAllPeople();
-        }
-        public static DataTable Filter(string ColumnName, string filterBy)
-        {
-           return clsPersonData.FilterPeople(ColumnName, filterBy);
-        }
         public bool Save()
         {
             switch (Mode)
@@ -114,7 +64,7 @@ namespace DvldBusinessLayer
 
                         Mode = enMode.Update;
                         return true;
-                     
+
                     }
                     else
                     {
@@ -129,13 +79,9 @@ namespace DvldBusinessLayer
                     return false;
             }
         }
-        public static bool IsNationalNoExists(string nationalNo, int ExcludePersonID)
-        {
-            return clsPersonData.IsNationalNoExists(nationalNo, ExcludePersonID);
-        }
         private bool _AddNewPerson()
         {
-            if (IsNationalNoExists(this.NationalNo,this.PersonID) ||
+            if (IsNationalNoExists(this.NationalNo, this.PersonID) ||
                 string.IsNullOrWhiteSpace(this.FirstName) ||
                 string.IsNullOrWhiteSpace(this.SecondName) ||
                 string.IsNullOrWhiteSpace(this.LastName) ||
@@ -191,7 +137,63 @@ namespace DvldBusinessLayer
                 this.NationalityCountryID,
                 this.ImagePath
             );
+        } 
+        private clsPerson(int PersonID,string NationalNo, string FirstName, string SecondName, string ThirdName, string LastName, DateTime DateOfBirth, int Gender, string Address, string Phone, string Email, int NationalityCountryID, string ImagePath)
+        {
+            this.PersonID = PersonID;
+            this.NationalNo = NationalNo;
+            this.FirstName = FirstName;
+            this.SecondName = SecondName;
+            this.ThirdName = ThirdName;
+            this.LastName = LastName;
+            this.DateOfBirth = DateOfBirth;
+            this.Gender = Gender;
+            this.Address = Address;
+            this.Phone = Phone;
+            this.Email = Email;
+            this.NationalityCountryID = NationalityCountryID;
+            this.ImagePath = ImagePath;
+            Mode = enMode.Update;
         }
+        public static clsPerson FindPersonByID(int ID)
+            {
+                string nationalNo = "";
+                string firstName = "";
+                string secondName = "";
+                string thirdName = "";
+                string lastName = "";
+                DateTime dateOfBirth = DateTime.Now;
+                int gender = -1;
+                string address = "";
+                string phone = "";
+                string email = "";
+                int nationalityCountryID = -1;
+                string imagePath = "";
+
+                if (clsPersonData.GetPersonByID(ID, ref nationalNo, ref firstName, ref secondName, ref thirdName, ref lastName, ref dateOfBirth, ref gender, ref address, ref phone, ref email, ref nationalityCountryID, ref imagePath))
+                {
+                    return new clsPerson(ID, nationalNo, firstName, secondName, thirdName, lastName, dateOfBirth, gender, address, phone, email, nationalityCountryID, imagePath);
+                }
+                else
+                {
+                    return null;
+                }
+            }
+        
+        public static DataTable GetAllPeopleForDataGridInPeopleManagemt()
+        {
+            return clsPersonData.GetAllPeople();
+        }
+        public static DataTable Filter(string ColumnName, string filterBy)
+        {
+           return clsPersonData.FilterPeople(ColumnName, filterBy);
+        }
+       
+        public static bool IsNationalNoExists(string nationalNo, int ExcludePersonID)
+        {
+            return clsPersonData.IsNationalNoExists(nationalNo, ExcludePersonID);
+        }
+       
         public static DataTable GetAllCountries()
         {
             return clsCountryData.GetAllCountries();
