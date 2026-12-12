@@ -1,4 +1,4 @@
-﻿namespace DVLD
+namespace DVLD
 {
     partial class frmAdd_Update_Person
     {
@@ -248,15 +248,14 @@
             this.DateOfBirth.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.DateOfBirth.Location = new System.Drawing.Point(465, 170);
             this.DateOfBirth.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.DateOfBirth.MaxDate = new System.DateTime(2026, 12, 25, 23, 59, 59, 0);
+            
             this.DateOfBirth.Name = "DateOfBirth";
             this.DateOfBirth.Size = new System.Drawing.Size(179, 25);
             this.DateOfBirth.TabIndex = 108;
-            this.DateOfBirth.Value = new System.DateTime(2026, 11, 4, 0, 0, 0, 0);
+            this.DateOfBirth.Value = new System.DateTime(2000, 1, 1, 0, 0, 0, 0);
             // 
             // pictureBox1
-            // 
-            this.pictureBox1.Image = global::DVLD.Properties.Resources.Male;
+            //
             this.pictureBox1.Location = new System.Drawing.Point(663, 154);
             this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.pictureBox1.Name = "pictureBox1";

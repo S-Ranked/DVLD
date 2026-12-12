@@ -1,4 +1,4 @@
-﻿using DVLD.Properties;
+using DVLD.Properties;
 using DvldBusinessLayer;
 using System;
 using System.Collections.Generic;
@@ -15,17 +15,29 @@ namespace DVLD
 {
     public partial class frmAdd_Update_Person : Form
     {
-        private string _NewPath;
+        public enum ImageState
+        {
+            None,
+            Changed,
+            Removed
+        }
+        private ImageState _ImageState = ImageState.None;
+        private string _PendingImagePath = string.Empty;
         private string _PeopleImagesPath = "C:\\DVLD-People-Image";
+        
         private clsPerson _person;
         public frmAdd_Update_Person()
         {
             InitializeComponent();
+            DateOfBirth.MaxDate = DateTime.Today.AddYears(-18);
+            DateOfBirth.MinDate = DateTime.Today.AddYears(-80);
             _person = new clsPerson();
         }
         public frmAdd_Update_Person(int personID)
         {
             InitializeComponent();
+            DateOfBirth.MaxDate = DateTime.Today.AddYears(-18);
+            DateOfBirth.MinDate = DateTime.Today.AddYears(-80);
             _person = clsPerson.FindPersonByID(personID);
             textNational.Text = _person.NationalNo;
             textFirst.Text = _person.FirstName;
@@ -40,15 +52,54 @@ namespace DVLD
             txtAddress.Text = _person.Address;
             textPhone.Text = _person.Phone;
             textEmail.Text = _person.Email;
-             pictureBox1.ImageLocation=_person.ImagePath;
-
-
+            pictureBox1.ImageLocation = _person.ImagePath;
+        
+          
         }
-
         public event EventHandler<PersonSavedEventArgs> SaveClicked;
         public static event EventHandler ButtonSaveClicked;
+        private void RefreshImage()
+        {
+            if (_person == null || pictureBox1 == null) return;
+
+            if (_ImageState == ImageState.Changed)
+                pictureBox1.ImageLocation = _PendingImagePath;
+            else if (_ImageState == ImageState.Removed || string.IsNullOrEmpty(_person.ImagePath))
+                pictureBox1.Image = RbtnMale.Checked ? Properties.Resources.Male : Properties.Resources.Female;
+            else
+                pictureBox1.ImageLocation = _person.ImagePath;
+        }
         private void btnSave_Click(object sender, EventArgs e)
         {
+            string OldImagePath = _person.ImagePath;
+            string copiedPath = null;
+
+            if (_ImageState == ImageState.Changed)
+            {
+
+
+                if (!string.IsNullOrEmpty(_PendingImagePath))
+                {
+                    Directory.CreateDirectory(_PeopleImagesPath);
+                    string fileName = Guid.NewGuid() + Path.GetExtension(_PendingImagePath);
+                    copiedPath = Path.Combine(_PeopleImagesPath, fileName);
+                    try
+                    {
+                        File.Copy(_PendingImagePath, copiedPath);
+                    }
+                    catch (IOException ex)   
+                    {
+                        MessageBox.Show("Could not copy the image: " + ex.Message);
+                        return;
+                    }
+                    _person.ImagePath = copiedPath;
+                }
+            }
+            else if (_ImageState == ImageState.Removed)
+            {
+                _person.ImagePath = string.Empty;
+            }
+
             _person.NationalNo = textNational.Text;
             _person.FirstName = textFirst.Text;
             _person.SecondName = textSecond.Text;
@@ -63,51 +114,62 @@ namespace DVLD
             _person.Phone = textPhone.Text;
             _person.Email = textEmail.Text;
             _person.NationalityCountryID = (int)cbCountry.SelectedValue;
-            _person.ImagePath = _NewPath;
+
             if (_person.Save())
             {
-                MessageBox.Show($"saved");
+               
+                if (_ImageState != ImageState.None && !string.IsNullOrEmpty(OldImagePath) && OldImagePath.StartsWith(_PeopleImagesPath))
+                {
+                        try
+                        {
+                         File.Delete(OldImagePath);
+                        }
+                        catch (IOException ex)
+                        {
+                            MessageBox.Show("Directory Not Found: " + ex.Message);
+                            return;
+                        }
+                    
+                }
+                
+                _ImageState = ImageState.None;
+                _PendingImagePath = string.Empty;
+
                 ButtonSaveClicked?.Invoke(this, EventArgs.Empty);
                 SaveClicked?.Invoke(this, new PersonSavedEventArgs(_person));
+
+                MessageBox.Show("saved");
             }
             else
             {
-                MessageBox.Show("National number already exists.");
+                if (copiedPath != null)
+                    File.Delete(copiedPath);
+                MessageBox.Show("failed");
             }
-               
-
-           
-           
         }
         private void AddEditPerson_Load(object sender, EventArgs e)
         {
+            RefreshImage();
             cbCountry.DataSource = clsPerson.GetAllCountries();
             cbCountry.DisplayMember = "CountryName";
             cbCountry.ValueMember = "CountryID";
-            if (_person.PersonID == -1)                   
-                cbCountry.SelectedValue = clsPerson.GetDefaultCountry("Jordan"); 
-            else                                          
+            if (_person.PersonID == -1)
+                cbCountry.SelectedValue = clsPerson.GetDefaultCountry("Jordan");
+            else
                 cbCountry.SelectedValue = _person.NationalityCountryID;
-            lblRemove.Visible = false;
+
             DateOfBirth.MaxDate = DateTime.Today.AddYears(-18);
             DateOfBirth.MinDate = DateTime.Today.AddYears(-80);
+
+
         }
         private void RbtnMale_CheckedChanged(object sender, EventArgs e)
         {
-            if (pictureBox1 == null)
-            {
-                pictureBox1.Image = RbtnMale.Checked ? Properties.Resources.Male : Properties.Resources.Female;
-            }
+            RefreshImage();
         }
         private void RbtnFemale_CheckedChanged(object sender, EventArgs e)
         {
-           
-            if (RbtnFemale.Checked)
-                _person.Gender = 1;  
-            else
-                _person.Gender = 0;  
-
-            pictureBox1.Image = RbtnMale.Checked ? Properties.Resources.Male : Properties.Resources.Female;
+            RefreshImage();
         }
         private void lblSetImage_LinkClicked(object sender, EventArgs e)
         {
@@ -117,31 +179,17 @@ namespace DVLD
 
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
-
-                Directory.CreateDirectory(_PeopleImagesPath);
-                string newFileName = Guid.NewGuid().ToString() + Path.GetExtension(openFileDialog1.FileName);
-                string newPath = Path.Combine(_PeopleImagesPath, newFileName);
-                File.Copy(openFileDialog1.FileName, Path.Combine(_PeopleImagesPath, newFileName));
-                pictureBox1.Image?.Dispose();
-                pictureBox1.Image = Image.FromFile(newPath);
-                _NewPath = newPath;
-                lblRemove.Visible = true;
+                _PendingImagePath = openFileDialog1.FileName;
+                _ImageState = ImageState.Changed;
+                RefreshImage();
             }
         }
         private void lblRemove_LinkClicked(object sender, EventArgs e)
         {
-            pictureBox1?.Dispose();
-            pictureBox1 = null;
+            _PendingImagePath = string.Empty;
+            _ImageState = ImageState.Removed;
+            RefreshImage();
 
-
-            if (RbtnMale.Checked)
-                _person.Gender = 0;
-            else
-                _person.Gender = 1;
-
-            pictureBox1.Image = RbtnMale.Checked ? Properties.Resources.Male : Properties.Resources.Female;
-
-            lblRemove.Visible = false;
         }
 
         private void OnNationalNoValidating(object sender, CancelEventArgs e)
@@ -201,3 +249,11 @@ namespace DVLD
         
     }
 }
+
+
+
+
+
+
+
+
