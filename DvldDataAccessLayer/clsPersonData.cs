@@ -18,7 +18,7 @@ namespace DvldDataAccessLayer
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = "SELECT People.PersonID, People.NationalNo,People.FirstName, People.SecondName, \r\nPeople.ThirdName, People.LastName, \r\nPeople.DateOfBirth ,case when People.Gender=0 then 'Male' else 'female' end  as GendarCaption ,\r\nPeople.Address, People.Phone, People.Email, People.ImagePath, Countries.CountryName \r\nFROM People INNER JOIN Countries \r\nON People.NationalityCountryID = Countries.CountryID";
+            string query = "SELECT People.PersonID, People.NationalNo,People.FirstName, People.SecondName, \r\nPeople.ThirdName, People.LastName, \r\nPeople.DateOfBirth ,case when People.Gender=0 then 'Male' else 'Female' end  as GendarCaption ,\r\nPeople.Address, People.Phone, People.Email, People.ImagePath, Countries.CountryName \r\nFROM People INNER JOIN Countries \r\nON People.NationalityCountryID = Countries.CountryID";
 
             SqlCommand command = new SqlCommand(query, connection);
 

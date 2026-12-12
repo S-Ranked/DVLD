@@ -8,6 +8,6 @@ namespace DvldDataAccessLayer
 {
     internal class clsDataAccessSettings
     {
-        public static string ConnectionString = "Server=.;Database=DVLD;User Id=saa;Password=123456;";
+        public static string ConnectionString = "Server=localhost;Database=DVLD;Integrated Security=True;";
     }
 }

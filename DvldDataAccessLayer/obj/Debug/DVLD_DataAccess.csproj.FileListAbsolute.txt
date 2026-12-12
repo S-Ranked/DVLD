@@ -4,3 +4,9 @@ C:\Users\miraq\source\repos\DvldDataAccessLayer\obj\Debug\DVLD_DataAccess.csproj
 C:\Users\miraq\source\repos\DvldDataAccessLayer\obj\Debug\DVLD_DataAccess.csproj.CoreCompileInputs.cache
 C:\Users\miraq\source\repos\DvldDataAccessLayer\obj\Debug\DvldDataAccessLayer.dll
 C:\Users\miraq\source\repos\DvldDataAccessLayer\obj\Debug\DvldDataAccessLayer.pdb
+C:\Users\Administrator\source\repos\S-Ranked\DVLD\DvldDataAccessLayer\bin\Debug\DvldDataAccessLayer.dll
+C:\Users\Administrator\source\repos\S-Ranked\DVLD\DvldDataAccessLayer\bin\Debug\DvldDataAccessLayer.pdb
+C:\Users\Administrator\source\repos\S-Ranked\DVLD\DvldDataAccessLayer\obj\Debug\DVLD_DataAccess.csproj.AssemblyReference.cache
+C:\Users\Administrator\source\repos\S-Ranked\DVLD\DvldDataAccessLayer\obj\Debug\DVLD_DataAccess.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\source\repos\S-Ranked\DVLD\DvldDataAccessLayer\obj\Debug\DvldDataAccessLayer.dll
+C:\Users\Administrator\source\repos\S-Ranked\DVLD\DvldDataAccessLayer\obj\Debug\DvldDataAccessLayer.pdb
